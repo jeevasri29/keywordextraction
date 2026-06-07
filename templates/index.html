@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keyword Extraction NLP</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🔑 Keyword Extraction NLP</h1>
+        <p>
+          Extract important keywords from any text using Natural Language
+          Processing
+        </p>
+      </div>
+
+      <form method="POST">
+        <textarea
+          name="text"
+          placeholder="Paste your paragraph, article, or document here..."
+          required
+        ></textarea>
+
+        <button type="submit">Extract Keywords</button>
+      </form>
+
+      {% if keywords %}
+
+      <div class="result-box">
+        <h2>📊 Top Keywords & Scores</h2>
+
+        {% for score, keyword in keywords %}
+
+        <div class="keyword-row">
+          <div class="keyword-name">{{ keyword }}</div>
+
+          <div class="keyword-score">{{ score }}</div>
+        </div>
+
+        {% endfor %}
+      </div>
+
+      {% endif %}
+    </div>
+  </body>
+</html>
